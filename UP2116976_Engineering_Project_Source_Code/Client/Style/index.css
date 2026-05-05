@@ -1,0 +1,1116 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f5f5f5;
+}
+
+.backBtn {
+    position: fixed;
+    top: 18px;
+    left: 18px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #cccccc;
+    border: none;
+    font-size: 36px;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+    z-index: 9999;
+}
+
+.backBtn:hover {
+    background-color: #999999;
+}
+
+.header {
+    width: 80%;
+    height: 100px;
+    background-color: #222222;
+    border: solid;
+    border-radius: 25px;
+    border-color: #222222;
+    padding-bottom: 20px;
+}
+
+.login {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+    gap: 100px;
+}
+
+.loginContainer {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 40px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+}
+
+.loginContainer h1 {
+    text-align: center;
+    color: #222222;
+    margin-bottom: 30px;
+    font-size: 28px;
+}
+
+.loginTitle {
+    text-align: center;
+    margin-bottom: 20px;
+    font-size: 50px;
+    color: #222222;
+}
+
+.loginForm {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.formGroup {
+    display: flex;
+    flex-direction: column;
+}
+
+.inputField {
+    padding: 12px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 14px;
+    font-family: Arial, sans-serif;
+    transition: border-color 0.3s ease;
+}
+
+.inputField:focus {
+    outline: none;
+    border-color: #222222;
+    box-shadow: 0 0 5px rgba(34, 34, 34, 0.2);
+}
+
+.loginBtn {
+    padding: 12px;
+    background-color: #222222;
+    color: #ffffff;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+
+.loginBtn:hover {
+    background-color: #444444;
+}
+
+.loginLinks {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.createAccount {
+    color: #000000;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.createAccount:hover {
+    text-decoration: underline;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .login-container {
+        padding: 30px 20px;
+        max-width: 300px;
+    }
+
+    .login-container h1 {
+        font-size: 24px;
+        margin-bottom: 20px;
+    }
+
+    .input-field {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .login-btn {
+        padding: 10px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .login {
+        min-height: auto;
+        padding: 10px;
+    }
+
+    .login-container {
+        padding: 20px 15px;
+        max-width: 100%;
+    }
+
+    .login-container h1 {
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .login-form {
+        gap: 15px;
+    }
+
+    .input-field {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .login-btn {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .login-links {
+        flex-direction: column;
+        gap: 15px;
+    }
+}
+
+/* Home Page Styles */
+.home {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    padding: 150px 20px 40px 20px;
+}
+
+.header {
+    width: 80%;
+    height: 120px;
+    background-color: #222222;
+    border: solid;
+    border-radius: 25px;
+    border-color: #222222;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.header h1 {
+    color: #ffffff;
+    margin: 0;
+    font-size: 32px;
+}
+
+.profileBox {
+    width: 80%;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 120px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 70px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.profileBox h2 {
+    color: #222222;
+    margin: 0;
+    font-size: 28px;
+}
+
+.profileBox:hover {
+    background-color: #222222;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.profileBox:hover h2 {
+    color: #ffffff;
+}
+
+.injuryWarningSection {
+    position: fixed;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background-color: rgba(0, 0, 0, 0.45);
+    z-index: 10000;
+    padding: 20px;
+}
+
+.injuryWarningSectionCard {
+    width: 100%;
+    max-width: 560px;
+    min-height: 240px;
+    background-color: #f5f5f5;
+    border: 1px solid #9d9d9d;
+    border-radius: 4px;
+    display: grid;
+    justify-items: center;
+    align-content: center;
+    gap: 18px;
+    padding: 24px;
+    text-align: center;
+}
+
+.injuryWarningSectionCard h2 {
+    color: #3a3a3a;
+    font-size: 32px;
+    margin: 0;
+}
+
+.injuryWarningSectionCard p {
+    color: #4d4d4d;
+    font-size: 21px;
+    margin: 0;
+    max-width: 480px;
+}
+
+.injuryWarningContinueBtn {
+    min-width: 140px;
+    padding: 10px 18px;
+    border: 1px solid #4f4f4f;
+    border-radius: 8px;
+    background-color: #4f4f4f;
+    color: #ffffff;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.injuryWarningContinueBtn:hover {
+    background-color: #3f3f3f;
+}
+
+.profile {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    padding: 150px 20px 40px 20px;
+    gap: 50px;
+}
+
+.profileContainer {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+}
+
+.profileContainer h2 {
+    color: #222222;
+    font-size: 32px;
+    margin: 0;
+}
+
+.personalGoalContainer {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    min-height: 260px;
+    display: grid;
+    place-items: center;
+}
+
+.personalGoalContainer h2 {
+    color: #222222;
+    font-size: 32px;
+    margin: 0;
+}
+
+.profileChartRow {
+    width: 80%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.avgGradeTime,
+.bestGradeTime,
+.attemptsTime {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 330px;
+    min-width: 0;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    padding: 16px;
+    gap: 12px;
+    overflow: hidden;
+}
+
+.avgGradeTime h3,
+.bestGradeTime h3,
+.attemptsTime h3 {
+    color: #222222;
+    font-size: 22px;
+    margin: 0;
+    text-align: center;
+}
+
+.chartCanvasWrap {
+    width: 100%;
+    height: 250px;
+    position: relative;
+}
+
+#avgGradeChart,
+#bestGradeChart,
+#attemptsChart {
+    width: 100% !important;
+    height: 100% !important;
+    display: block;
+}
+
+
+/* SESSION HISTORY STYLING */
+
+.sessionHistory {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    padding: 150px 20px 40px 20px;
+    gap: 50px;
+}
+
+.historyContainer {
+    width: 80%;
+    max-width: 900px;
+}
+
+.historyContainer h2 {
+    color: #222222;
+    font-size: 20px;
+    margin: 0 0 30px 0;
+    text-align: center;
+}
+
+.historyList {
+    display: grid;
+    gap: 15px;
+}
+
+.historyItem {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 20px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    min-height: 84px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.historyItem:hover {
+    background-color: #f0f0f0;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.historyLeft {
+    color: #222222;
+    font-size: 14px;
+}
+
+.historyRight {
+    color: #222222;
+    font-size: 12px;
+}
+
+.speedContainer {
+    display: grid;
+    gap: 30px;
+}
+
+.speedTimeCard {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 100px 30px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.speedTimeLabel {
+    color: #222222;
+    font-size: 16px;
+    margin: 0 0 18px 0;
+}
+
+.speedTimeValue {
+    color: #222222;
+    font-size: 144px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin: 0;
+}
+
+.speedControls {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.speedStartBtn,
+.speedStopBtn,
+.speedResetBtn {
+    width: 100%;
+    min-width: 0;
+    padding: 14px 18px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.speedStartBtn {
+    background-color: #dff3df;
+    border-color: #b7ddb7;
+    color: #255b25;
+}
+
+.speedStartBtn:hover {
+    background-color: #cfeacc;
+}
+
+.speedStopBtn {
+    background-color: #f7d9d9;
+    border-color: #e8b4b4;
+    color: #7b2c2c;
+}
+
+.speedStopBtn:hover {
+    background-color: #efcaca;
+}
+
+.speedResetBtn {
+    background-color: #f7e7bf;
+    border-color: #e5d197;
+    color: #7a5a14;
+}
+
+.speedResetBtn:hover {
+    background-color: #f1ddad;
+}
+
+/* ============================================================ */
+
+.sessionSummary {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    padding: 150px 20px 40px 20px;
+    gap: 50px;
+}
+
+.summaryContainer {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 50px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    width: 80%;
+    position: relative;
+    min-height: 500px;
+}
+
+
+/* SUMMARY TITLE STYLING */
+
+.summaryContainer h2 {
+    color: #222222;
+    font-size: 20px;
+    margin: 0 0 50px 0;
+}
+
+/* ============================================================ */
+
+.closeSummaryBtn {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    background-color: #cccccc;
+    border: none;
+    font-size: 36px;
+    color: #ffffff;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.3s ease;
+}
+
+.closeSummaryBtn:hover {
+    background-color: #999999;
+}
+
+
+/* SESSION NAME AND LOCATION STYLING */
+
+.sessionInfoRow {
+    text-align: center;
+    margin: 30px 0 50px 0;
+    font-size: 24px;
+    color: #222222;
+}
+
+/* ============================================================ */
+
+.sessionInfoPipe {
+    margin: 0 25px;
+    font-weight: bold;
+}
+
+.metricsContainer {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 40px;
+    width: 100%;
+    margin: 50px 0;
+}
+
+.metric {
+    text-align: center;
+}
+
+.metric h3 {
+    color: #222222;
+    font-size: 18px;
+    margin: 0 0 20px 0;
+    font-weight: bold;
+}
+
+.metric p {
+    color: #222222;
+    font-size: 28px;
+    margin: 0;
+    font-weight: bold;
+}
+
+
+/* ROUTES TABLE STYLING */
+
+.routesTableContainer {
+    width: 100%;
+    margin: 50px 0;
+}
+
+.routesTableContainer h3 {
+    color: #222222;
+    font-size: 18px;
+    margin: 0 0 20px 0;
+    font-weight: bold;
+}
+
+.routesTable {
+    width: 100%;
+    border-collapse: collapse;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.routesTable thead {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+.routesTable th {
+    padding: 12px 15px;
+    text-align: left;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.routesTable td {
+    padding: 12px 15px;
+    border-bottom: 1px solid #ddd;
+    font-size: 14px;
+}
+
+.routesTable tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* ============================================================ */
+
+.sessionButtons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 80%;
+    gap: 40px;
+}
+
+.sessionBtn {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 40px;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 150px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 70px;
+
+}
+
+.sessionBtn h3 {
+    color: #222222;
+    margin: 0;
+    font-size: 20px;
+}
+
+.sessionBtn:hover {
+    background-color: #222222;
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+.sessionBtn:hover h3 {
+    color: #ffffff;
+}
+
+.contentBoxes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: 80%;
+    gap: 40px;
+}
+
+.contentBox {
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    min-height: 250px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Create Session Page Styles */
+.createSession {
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    width: 100%;
+    padding: 100px 20px 40px 20px;
+    gap: 5px;
+    position: relative;
+}
+
+.speedClimbing {
+    position: relative;
+}
+
+.sessionNoticeBanner {
+    width: 80%;
+    max-width: 900px;
+    background-color: #fff4d6;
+    border: 1px solid #e2c36b;
+    border-radius: 10px;
+    padding: 16px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.08);
+}
+
+.sessionNoticeBanner p {
+    margin: 0;
+    color: #5a4300;
+    font-size: 15px;
+    font-weight: 600;
+    text-align: center;
+}
+
+.sessionTitleBox {
+    width: 100%;
+    max-width: 600px;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 30px 20px;
+    text-align: center;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sessionTitleBox h2 {
+    color: #222222;
+    margin: 0;
+    font-size: 32px;
+    font-weight: bold;
+}
+
+.sessionContentWrapper {
+    display: flex;
+    width: 100%;
+    max-width: 600px;
+    gap: 10px;
+    align-items: center;
+}
+
+.sessionDescriptionBox {
+    flex: 1;
+    background-color: #ffffff;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 15px 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Routes container and form inside Create Session */
+.routesContainer {
+    width: 100%;
+    max-width: 600px;
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 24px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.06);
+    position: relative;
+    min-height: 260px;
+}
+
+.routesContainer .addRouteBtn {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+}
+
+.routeForm {
+    margin-top: 48px;
+}
+
+.routeForm .formRow {
+    margin-bottom: 18px;
+}
+
+.routeForm .formRow.full label,
+.routeForm .formRow.two label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 13px;
+    color: #333;
+}
+
+.formInput {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    font-size: 14px;
+}
+
+.routeForm .formRow.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+}
+
+.sessionPanel {
+    width: 80%;
+    max-width: 900px;
+    background: #ffffff;
+    border: 1px solid #bfbfbf;
+    border-radius: 6px;
+    padding: 28px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.04);
+    margin: 40px 0 80px;
+}
+
+.sessionPanel h2 {
+    margin: 0 0 18px 0;
+    font-size: 20px;
+    color: #222;
+}
+
+.sessionForm .formRow {
+    margin-bottom: 18px;
+}
+
+.sessionForm label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    color: #333;
+}
+
+.sessionForm .formInput {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #c7c7c7;
+    border-radius: 6px;
+    font-size: 15px;
+    background: #fff;
+}
+
+.sessionForm hr {
+    border: none;
+    border-top: 1px solid #eee;
+    margin: 18px 0;
+}
+
+.climbArea {
+    position: relative;
+}
+
+.climbForm {
+    margin-top: 8px;
+}
+
+.climbForm .formRow.full label,
+.climbForm .formRow.two label {
+    font-size: 13px;
+    color: #333;
+    margin-bottom: 6px;
+}
+
+.climbForm .formRow.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+}
+
+.finishSessionBtn {
+    background: #444;
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    display: inline-block;
+    min-width: 140px;
+    text-align: center;
+}
+
+.finishSessionBtn:hover {
+    background: #222;
+}
+
+@media (max-width: 640px) {
+
+    .speedControls {
+        grid-template-columns: 1fr;
+    }
+
+    .speedTimeValue {
+        font-size: 88px;
+    }
+
+    .climbForm .formRow.two,
+    .routeForm .formRow.two {
+        grid-template-columns: 1fr;
+    }
+
+    .sessionPanel {
+        padding: 18px;
+    }
+}
+
+.saveRouteBtn {
+    padding: 10px 18px;
+    background: #fff;
+    border: 1px solid #222;
+    border-radius: 4px;
+    cursor: pointer;
+}
+
+@media (max-width: 768px) {
+    .sessionContentWrapper {
+        flex-direction: column;
+    }
+
+    .sessionDescriptionBox {
+        width: 100%;
+    }
+
+    .routesContainer {
+        padding: 18px;
+        min-height: auto;
+    }
+
+    .routesContainer .addRouteBtn {
+        position: static;
+        margin-left: auto;
+        width: 100%;
+    }
+
+    .routeForm {
+        margin-top: 12px;
+    }
+
+    .routeForm .formRow.two {
+        grid-template-columns: 1fr;
+    }
+
+    .addRouteBtn {
+        width: 100%;
+        text-align: center;
+    }
+}
+
+.sessionDescriptionBox p {
+    color: #222222;
+    margin: 0;
+    font-size: 14px;
+}
+
+.addRouteBtn {
+    padding: 12px 24px;
+    background-color: #ffffff;
+    color: #222222;
+    border: 1px solid #222222;
+    border-radius: 5px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease;
+    white-space: nowrap;
+}
+
+.addRouteBtn:hover {
+    background-color: #222222;
+    color: #ffffff;
+}
+
+@media (max-width: 768px) {
+    .home {
+        padding: 120px 15px 40px 15px;
+        gap: 50px;
+    }
+
+    .header {
+        width: 100%;
+        max-width: 450px;
+        height: 110px;
+    }
+
+    .header h1 {
+        font-size: 28px;
+    }
+
+    .profileBox {
+        width: 100%;
+        max-width: 450px;
+        padding: 40px;
+        min-height: 110px;
+    }
+
+    .profileBox h2 {
+        font-size: 24px;
+    }
+
+    .profileChartRow {
+        grid-template-columns: 1fr;
+    }
+
+    .sessionButtons,
+    .contentBoxes {
+        width: 100%;
+        max-width: 450px;
+        grid-template-columns: 1fr 1fr;
+        gap: 35px;
+    }
+
+    .sessionBtn {
+        min-height: 140px;
+        padding: 30px;
+    }
+
+    .sessionBtn h3 {
+        font-size: 18px;
+    }
+}
+
+@media (max-width: 450px) {
+    .home {
+        padding: 100px 10px 40px 10px;
+        gap: 40px;
+    }
+
+    .header {
+        width: 100%;
+        height: 100px;
+    }
+
+    .header h1 {
+        font-size: 24px;
+    }
+
+    .profileBox {
+        width: 100%;
+        padding: 30px;
+        min-height: 100px;
+    }
+
+    .profileBox h2 {
+        font-size: 20px;
+    }
+
+    .sessionButtons,
+    .contentBoxes {
+        width: 100%;
+        grid-template-columns: 1fr !important;
+        gap: 30px;
+    }
+
+    .sessionBtn {
+        padding: 30px;
+        min-height: 130px;
+    }
+
+    .sessionBtn h3 {
+        font-size: 16px;
+    }
+}

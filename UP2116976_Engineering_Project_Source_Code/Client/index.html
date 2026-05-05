@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html>
+
+<meta charset="utf-8">
+<script defer src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script defer src="profileCharts.js"></script>
+<script defer src="stopwatch.js"></script>
+<script defer src="index.js"></script>
+<title>RouteRecall</title>
+<link rel="stylesheet" href="Style/index.css">
+
+<!-- &lt; is a html entity for < symbol -->
+<button id="backButton" class="backBtn" style="display:none">&lt;</button>
+
+
+<!-- Login section -->
+<section class="login" id="loginSection">
+    <h2 class="loginTitle">RouteRecall</h2>
+    <section class="loginContainer">
+        <h1>Login</h1>
+        <p class="errorMessage" id="loginError" style="color: red; display: none;"></p>
+        <form class="loginForm" id="loginForm">
+            <section class="formGroup">
+                <input type="text" class="inputField" id="loginUsername" placeholder="Username">
+            </section>
+            <section class="formGroup">
+                <input type="password" class="inputField" id="loginPassword" placeholder="Password">
+            </section>
+            <button type="submit" class="loginBtn" id="loginButton">Login</button>
+        </form>
+        <section class="loginLinks">
+            <a href="#" class="createAccount" id="showSignupLink">Create an account</a>
+        </section>
+    </section>
+</section>
+
+
+<!-- Signup section -->
+<section class="login" id="signupSection" style="display: none;">
+    <h2 class="loginTitle">RouteRecall</h2>
+    <section class="loginContainer">
+        <h1>Signup</h1>
+        <p class="errorMessage" id="signupError" style="color: red; display: none;"></p>
+        <form class="loginForm" id="signupForm">
+            <section class="formGroup">
+                <input type="text" class="inputField" id="signupUsername" placeholder="Username">
+            </section>
+            <section class="formGroup">
+                <input type="email" class="inputField" id="signupEmail" placeholder="Email">
+            </section>
+            <section class="formGroup">
+                <input type="password" class="inputField" id="signupPassword" placeholder="Password">
+            </section>
+            <section class="formGroup">
+                <input type="password" class="inputField" id="signupConfirmPassword" placeholder="Confirm password">
+            </section>
+            <button type="submit" class="loginBtn" id="signupButton">Create account</button>
+        </form>
+        <section class="loginLinks">
+            <a href="#" class="createAccount" id="showLoginLink">Back to login</a>
+        </section>
+    </section>
+</section>
+
+
+<!-- Home section -->
+<section class="home" id="homeSection" style="display: none;">
+    <section class="header">
+        <h1>RouteRecall</h1>
+    </section>
+
+    <section class="profileBox" id="profileBox">
+        <h2>Your profile</h2>
+    </section>
+
+    <section class="sessionButtons">
+        <section class="sessionBtn createSessionBtn">
+            <h3>Create Session</h3>
+        </section>
+        <section class="sessionBtn viewSessionBtn">
+            <h3>Session history</h3>
+        </section>
+    </section>
+
+    <section class="sessionButtons">
+        <section class="sessionBtn speedClimbingBtn">
+            <h3>Speed climbing</h3>
+        </section>
+        <section class="sessionBtn">
+            <h3>Warmup and Injury Information</h3>
+        </section>
+    </section>
+</section>
+
+
+<!-- Profile section -->
+<section class="profile" id="profileSection" style="display: none;">
+    <section class="header">
+        <h1>RouteRecall</h1>
+    </section>
+
+    <section class="profileContainer">
+        <h2 id="profileGreeting"></h2>
+    </section>
+
+    <section class="personalGoalContainer">
+        <h2>FR10</h2>
+    </section>
+
+    <section class="profileChartRow">
+        <section class="avgGradeTime">
+            <h3>Average Grade Per Session</h3>
+            <section class="chartCanvasWrap">
+                <canvas id="avgGradeChart"></canvas>
+            </section>
+        </section>
+
+        <section class="bestGradeTime">
+            <h3>Best Grade Per Session</h3>
+            <section class="chartCanvasWrap">
+                <canvas id="bestGradeChart"></canvas>
+            </section>
+        </section>
+
+        <section class="attemptsTime">
+            <h3>Total Ascends Per Session</h3>
+            <section class="chartCanvasWrap">
+                <canvas id="attemptsChart"></canvas>
+            </section>
+        </section>
+    </section>
+</section>
+
+
+<!-- Session history section -->
+<section class="sessionHistory" id="sessionHistorySection" style="display: none;">
+    <section class="historyContainer">
+        <h2>View your sessions</h2>
+        <section class="historyList" id="sessionHistoryList"></section>
+    </section>
+</section>
+
+
+<!-- Create session section -->
+<section class="createSession" id="createSessionSection" style="display: none;">
+
+    <section class="injuryWarningSection" id="createSessionWarningOverlay" style="display: none;">
+        <section class="injuryWarningSectionCard">
+            <h2>Injury warning!</h2>
+            <p>Have you made sure to warm up before starting your session?</p>
+            <button type="button" class="injuryWarningContinueBtn"
+                id="createSessionWarningContinueBtn">Continue</button>
+        </section>
+    </section>
+
+    <section class="sessionNoticeBanner">
+        <p>Attention: When creating your session use one grade style only.</p>
+    </section>
+
+    <section class="sessionPanel">
+        <h2>Create a session</h2>
+
+        <form class="sessionForm">
+            <section class="formRow full">
+                <label>Session name</label>
+                <input type="text" class="formInput" id="sessionName" placeholder="" />
+            </section>
+
+            <section class="formRow full">
+                <label>Session location</label>
+                <input type="text" class="formInput" id="sessionLocation" placeholder="" />
+            </section>
+
+            <hr />
+
+            <section class="climbArea">
+                <div class="climbForm">
+                    <section class="formRow full">
+                        <label>Name of climb</label>
+                        <input type="text" class="formInput" id="routeName" />
+                    </section>
+
+                    <section class="formRow two">
+                        <section>
+                            <label>Grade Style</label>
+                            <select class="formInput" id="gradeStyle">
+                                <option value="">Select</option>
+                                <option value="Font">Font</option>
+                                <option value="V-scale">V-scale</option>
+                                <option value="UK Technical">UK Technical</option>
+                                <option value="Peak B">Peak B</option>
+                            </select>
+                        </section>
+                        <section>
+                            <label>Grade</label>
+                            <select class="formInput" id="grade">
+                                <option value="">Select</option>
+                            </select>
+                        </section>
+                    </section>
+
+                    <section class="formRow two">
+                        <section>
+                            <label>No. of attempts</label>
+                            <select class="formInput" id="attempts">
+                                <option value="">Select</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>5</option>
+                                <option>6</option>
+                                <option>7</option>
+                                <option>8</option>
+                            </select>
+                        </section>
+                        <section>
+                            <label>Climb Style</label>
+                            <select class="formInput" id="climbStyle">
+                                <option value="">Select</option>
+                                <option>Slab</option>
+                                <option>Vertical</option>
+                                <option>Overhang</option>
+                            </select>
+                        </section>
+                    </section>
+                </div>
+            </section>
+
+            <section class="formRow">
+                <button type="button" class="addRouteBtn" id="addRoute">+ Add Route</button>
+            </section>
+
+            <section class="formRow">
+                <button type="button" class="finishSessionBtn" id="finishSession">Finish Session</button>
+            </section>
+        </form>
+    </section>
+</section>
+
+
+<!-- Speed climbing section -->
+<section class="sessionHistory speedClimbing" id="speedClimbingSection" style="display: none;">
+
+    <section class="injuryWarningSection" id="speedClimbingWarningOverlay" style="display: none;">
+        <section class="injuryWarningSectionCard">
+            <h2>Injury warning!</h2>
+            <p>Lack of stretching before climbing could cause unforeseen injury.</p>
+            <button type="button" class="injuryWarningContinueBtn"
+                id="speedClimbingWarningContinueBtn">Continue</button>
+        </section>
+    </section>
+
+    <section class="historyContainer speedContainer">
+        <h2>Speed climbing</h2>
+
+        <section class="speedTimeCard">
+            <p class="speedTimeLabel">Current time</p>
+            <p class="speedTimeValue">00:00:00</p>
+        </section>
+
+        <section class="speedControls">
+            <button type="button" class="speedStartBtn">Start</button>
+            <button type="button" class="speedStopBtn">Stop</button>
+            <button type="button" class="speedResetBtn">Reset</button>
+        </section>
+    </section>
+</section>
+
+
+<!-- Session summary section -->
+<section class="sessionSummary" id="sessionSummarySection" style="display: none;">
+    <section class="summaryContainer">
+        <h2>Session summary</h2>
+
+        <section class="sessionInfoRow">
+            <span id="sessionNameDisplay">[Session name]</span>
+            <span class="sessionInfoPipe">|</span>
+            <span id="sessionLocationDisplay">[Session Location]</span>
+        </section>
+
+        <section class="metricsContainer">
+            <section class="metric">
+                <h3>Avg. Attempts</h3>
+                <p id="avgAttemptsValue">-</p>
+            </section>
+            <section class="metric">
+                <h3>Best Grade</h3>
+                <p id="bestGradeValue">-</p>
+            </section>
+            <section class="metric">
+                <h3>Avg. Grade</h3>
+                <p id="avgGradeValue">-</p>
+            </section>
+        </section>
+
+        <section class="routesTableContainer">
+            <h3>Routes</h3>
+            <table class="routesTable">
+                <thead>
+                    <tr>
+                        <th>Route Name</th>
+                        <th>Grade</th>
+                        <th>Grade Style</th>
+                        <th>Attempts</th>
+                        <th>Climb Style</th>
+                    </tr>
+                </thead>
+                <tbody id="routesTableBody">
+                </tbody>
+            </table>
+        </section>
+
+        <button id="closeSessionSummary" class="closeSummaryBtn">×</button>
+    </section>
+</section>
+
+</html>
